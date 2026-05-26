@@ -9,6 +9,7 @@
     pkgs.amberol # music player
     pkgs.alacritty
     pkgs.ghostty
+    pkgs.gimp
     pkgs.nautilus
     pkgs.loupe
     pkgs.evince

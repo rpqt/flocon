@@ -6,9 +6,7 @@
 {
   imports = [
     ./boot.nix
-    ./gimp.nix
     ./hibernate.nix
-    ./ssh.nix
     ./network.nix
     ./syncthing.nix
 
