@@ -7,7 +7,10 @@
       oidcDomain = "auth.rpqt.fr";
       domain = "nixbot.rpqt.fr";
       clientId = "nixbot";
-      admins = [ "oidc:auth.rpqt.fr:rpqt" ];
+      admins = [
+        "gitea:rpqt"
+        "oidc:auth.rpqt.fr:rpqt"
+      ];
       evalWorkerCount = 2;
       evalMaxMemorySize = 4096;
     };
