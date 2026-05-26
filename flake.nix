@@ -28,15 +28,6 @@
         "aarch64-linux"
       ];
 
-      flake.nixosConfigurations.klp1-clanless = inputs.nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = { inherit self; };
-        modules = [
-          ./machines/klp1/configuration.nix
-          ./machines/klp1/hardware-configuration.nix
-        ];
-      };
-
       perSystem =
         {
           self',
