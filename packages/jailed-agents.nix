@@ -17,9 +17,9 @@
           (readwrite (noescape "~/.claude"))
           (readwrite (noescape "~/.claude.json"))
 
-          (readonly (noescape "/nix/var/nix/daemon-socket"))
+          (readwrite (noescape "/nix/var/nix/daemon-socket"))
           (readonly (noescape "/nix"))
-          (readwrite (noescape "/etc/nix/nix.conf"))
+          (readonly (noescape "/etc/nix/nix.conf"))
 
           (add-pkg-deps (
             with pkgs;
