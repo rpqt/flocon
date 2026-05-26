@@ -137,5 +137,8 @@
 
     helix-notes.url = "git+https://codeberg.org/rpqt/HelixNotes.git";
     helix-notes.inputs.nixpkgs.follows = "nixpkgs";
+
+    dankcalendar.url = "github:AvengeMedia/dankcalendar";
+    dankcalendar.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
