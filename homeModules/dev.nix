@@ -29,6 +29,9 @@
     nixd
     nixfmt
     nixpkgs-review
+
+    self.packages.${pkgs.stdenv.hostPlatform.system}.jailed-claude-code
+    t3code
   ];
 
   programs.direnv = {
