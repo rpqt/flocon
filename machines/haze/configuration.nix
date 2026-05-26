@@ -6,7 +6,6 @@
 {
   imports = [
     ./boot.nix
-    ./hibernate.nix
     ./network.nix
     ./syncthing.nix
 
