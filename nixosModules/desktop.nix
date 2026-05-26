@@ -6,7 +6,6 @@
 
   environment.systemPackages = [
     pkgs.mpv # video player
-    pkgs.amberol # music player
     pkgs.alacritty
     pkgs.ente-desktop
     pkgs.ghostty
