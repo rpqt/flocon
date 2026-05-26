@@ -44,7 +44,6 @@
 
   environment.systemPackages = [
     pkgs.linux-wifi-hotspot
-    pkgs.anytype
     pkgs.typst
     pkgs.anki
   ];
