@@ -21,6 +21,7 @@
         ./nixosModules/flake-module.nix
         ./packages/flake-module.nix
         ./flakeModules/flake-module.nix
+        ./flakeModules/treefmt.nix
       ];
 
       systems = [
