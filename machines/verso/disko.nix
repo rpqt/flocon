@@ -1,7 +1,7 @@
 # ---
 # schema = "btrfs-single-disk-subvolumes"
 # [placeholders]
-# mainDisk = "/dev/disk/by-id/nvme-KIOXIA-EXCERIA_G3_SSD_YFEKS4P0Z3TS" 
+# mainDisk = "/dev/disk/by-id/nvme-KIOXIA-EXCERIA_G3_SSD_YFEKS4P0Z3TS"
 # ---
 # This file was automatically generated!
 # CHANGING this configuration requires wiping and reinstalling the machine
