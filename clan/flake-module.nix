@@ -31,7 +31,10 @@
       name = "importer";
     };
     roles.default.tags.all = { };
-    roles.default.extraModules = [ self.nixosModules.common ];
+    roles.default.extraModules = [
+      self.nixosModules.common
+      self.nixosModules.trusted-nix-caches
+    ];
   };
 
   clan.inventory.instances.server-config = {
