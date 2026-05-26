@@ -45,7 +45,6 @@
   clan.core.settings.state-version.enable = true;
 
   environment.systemPackages = [
-    pkgs.aseprite
     pkgs.linux-wifi-hotspot
     pkgs.anytype
     pkgs.typst

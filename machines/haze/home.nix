@@ -1,15 +1,16 @@
 { self, ... }:
 {
-  imports = [
-    self.homeModules.chat
-    self.homeModules.common
-    self.homeModules.desktop
-    self.homeModules.dev
-    self.homeModules.helix
-    self.homeModules.mail
-    self.homeModules.minecraft
-    self.homeModules.desktop
-    self.homeModules.niri
-    self.homeModules.vicinae
+  imports = with self.homeModules; [
+    chat
+    common
+    desktop
+    dev
+    gamedev
+    helix
+    mail
+    minecraft
+    desktop
+    niri
+    vicinae
   ];
 }
