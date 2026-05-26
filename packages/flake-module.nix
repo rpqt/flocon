@@ -1,5 +1,9 @@
 { inputs, self, ... }:
 {
+  imports = [
+    ./jailed-agents.nix
+  ];
+
   flake.packages.aarch64-linux.genepi-installer-sd-image = inputs.nixos-generators.nixosGenerate {
     specialArgs = {
       inherit inputs;
