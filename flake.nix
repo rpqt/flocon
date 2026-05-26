@@ -125,6 +125,8 @@
     dms-plugin-registry.url = "github:AvengeMedia/dms-plugin-registry";
     dms-plugin-registry.inputs.nixpkgs.follows = "nixpkgs";
 
+    jail-nix.url = "sourcehut:~alexdavid/jail.nix";
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     llm-agents.inputs.flake-parts.follows = "flake-parts";
     llm-agents.inputs.nixpkgs.follows = "nixpkgs";
