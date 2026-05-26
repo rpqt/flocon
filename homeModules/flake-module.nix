@@ -4,7 +4,7 @@
     (builtins.readDir ./.)
     |> lib.filterAttrs (
       path: type:
-      (type == "directory" && lib.filesystem.pathIsRegularFile (./${path}/default.nix))
+      (type == "directory" && lib.filesystem.pathIsRegularFile ./${path}/default.nix)
       || (type == "regular" && (lib.hasSuffix ".nix" path))
     )
     |> lib.mapAttrs' (
