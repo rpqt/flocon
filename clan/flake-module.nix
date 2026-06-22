@@ -10,7 +10,7 @@
     ./machines.nix
     ./monitoring.nix
     ./network.nix
-    ./punchcard.nix
+    # ./punchcard.nix
     ./sshd.nix
     ./syncthing.nix
     ./users.nix
