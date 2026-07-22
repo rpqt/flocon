@@ -19,6 +19,12 @@
       }
    },
    "launcher_window": {
-      "opacity": 1
+      "opacity": 1,
+      "client_side_decorations": {
+         "enabled": true
+      },
+      "compact_mode": {
+         "enabled": false
+      }
    }
 }
