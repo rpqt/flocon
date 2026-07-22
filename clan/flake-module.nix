@@ -134,4 +134,11 @@
     ];
     roles.source.tags = [ "home" ];
   };
+
+  clan.inventory.instances.harmonia = {
+    module.input = "self";
+    module.name = "@rpqt/harmonia";
+    roles.server.machines."renoir" = { };
+    roles.default.tags = [ "desktop" ];
+  };
 }
