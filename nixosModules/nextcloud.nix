@@ -11,7 +11,7 @@ in
     enable = true;
     hostName = fqdn;
     https = true;
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud34;
     config = {
       dbtype = "pgsql";
       dbuser = "nextcloud";
