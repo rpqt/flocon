@@ -31,5 +31,5 @@
   };
 
   qt.enable = true;
-  qt.platformTheme.name = "gtk";
+  qt.platformTheme.name = "gnome";
 }
