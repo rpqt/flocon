@@ -64,7 +64,7 @@
             files."key.pub".secret = false;
             runtimeInputs = [ pkgs.nix ];
             script = ''
-              nix-store --generate-binary-cache-key cache.${host}-1 "$out"/key "$out"/key.pub
+              nix-store --generate-binary-cache-key ${host}-1 "$out"/key "$out"/key.pub
             '';
           };
         };
