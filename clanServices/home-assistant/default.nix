@@ -41,7 +41,8 @@
                 default_config = { };
                 http = {
                   use_x_forwarded_for = true;
-                  trusted_proxies = [ "127.0.0.1" ];
+                  server_host = "::1";
+                  trusted_proxies = [ "::1" ];
                 };
               };
             };
@@ -52,7 +53,7 @@
                 proxy_buffering off;
               '';
               locations."/" = {
-                proxyPass = "http://127.0.0.1:${toString config.services.home-assistant.config.http.server_port}";
+                proxyPass = "http://[::1]:8123";
                 proxyWebsockets = true;
               };
             };
