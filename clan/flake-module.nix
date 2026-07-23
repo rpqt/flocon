@@ -141,4 +141,15 @@
     roles.server.machines."renoir" = { };
     roles.default.tags = [ "desktop" ];
   };
+
+  clan.inventory.instances.tribuchet = {
+    module.input = "self";
+    module.name = "tribuchet";
+    roles.hub.machines."verbena".settings = {
+      host = "verbena.val";
+    };
+    roles.worker.machines = {
+      renoir = { };
+    };
+  };
 }
