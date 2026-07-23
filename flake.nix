@@ -11,6 +11,7 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         clan-core.flakeModules.default
+        clan-core.flakeModules.testModule
         inputs.home-manager.flakeModules.home-manager
         ./clan/flake-module.nix
         ./clanServices/flake-module.nix
