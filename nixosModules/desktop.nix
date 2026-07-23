@@ -12,6 +12,7 @@
     pkgs.nautilus
     pkgs.loupe
     pkgs.evince
+    self.inputs.helix-notes.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   fonts.packages = [
