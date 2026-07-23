@@ -14,6 +14,9 @@
           pkgs.nil
           pkgs.nixfmt
 
+          # CI
+          inputs'.nixbot.packages.nixbot-cli
+
           # Infra
           pkgs.garage
           pkgs.opentofu
@@ -25,6 +28,8 @@
           pkgs.jjui
           pkgs.jujutsu
         ];
+
+        NIXBOT_URL = "https://nixbot.rpqt.fr";
       };
     };
 }
