@@ -135,6 +135,12 @@
     roles.source.tags = [ "home" ];
   };
 
+  clan.inventory.instances.actual = {
+    module.input = "self";
+    module.name = "@rpqt/actual";
+    roles.default.machines."renoir" = { };
+  };
+
   clan.inventory.instances.harmonia = {
     module.input = "self";
     module.name = "@rpqt/harmonia";
