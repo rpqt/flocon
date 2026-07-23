@@ -31,5 +31,5 @@
   };
 
   qt.enable = true;
-  qt.platformTheme.name = "gnome";
+  qt.platformTheme.name = "qt6ct";
 }
