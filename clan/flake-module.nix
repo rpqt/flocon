@@ -105,8 +105,9 @@
     roles.default.extraModules = [
       {
         services.nixbot = {
+          buildSystems = [ ]; # Don't build, defer to remote builders
           evalWorkerCount = 2;
-          evalMaxMemorySize = 4096; # per-worker memory limit in MiB
+          evalMaxMemorySize = 2096; # per-worker memory limit in MiB
         };
       }
     ];
