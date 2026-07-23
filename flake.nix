@@ -115,6 +115,10 @@
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
 
+    tribuchet.url = "github:Mic92/tribuchet";
+    tribuchet.inputs.nixpkgs.follows = "nixpkgs";
+    tribuchet.inputs.treefmt-nix.follows = "treefmt-nix";
+
     lanzaboote.url = "github:nix-community/lanzaboote/v1.1.0";
     lanzaboote.inputs.nixpkgs.follows = "nixpkgs";
 
