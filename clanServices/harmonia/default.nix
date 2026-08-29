@@ -7,73 +7,58 @@
 {
   _class = "clan.service";
   manifest.name = "harmonia";
-  manifest.exports.out = [ "endpoints" ];
-
-  # TODO: support multiple server machines by checking for subdomain overlap
-  manifest.constraints.roles.server.maxMachines = 1;
-  manifest.constraints.roles.server.minMachines = 1;
+  manifest.description = "Use harmonia to serve the Nix store between machines in your network";
+  manifest.readme = builtins.readFile ./README.md;
+  manifest.categories = [ "System" ];
 
   roles.server = {
+    description = "Machine with this role will serve their Nix store over the network";
+
     interface = {
-      options.subdomain = lib.mkOption {
-        type = lib.types.str;
-        default = "cache";
-        example = "harmonia";
-        description = "Subdomain of the clan's internal domain used to serve this machine's harmonia cache";
+      options.port = lib.mkOption {
+        type = lib.types.port;
+        default = 5000;
+        description = "The port on which to host the harmonia cache";
       };
     };
 
     perInstance =
       {
-        meta,
-        mkExports,
+        instanceName,
+        settings,
         ...
       }:
-      let
-        host = "cache.${meta.domain}";
-      in
       {
-        exports = mkExports {
-          endpoints.hosts = [ host ];
-        };
-
         nixosModule = { config, pkgs, ... }: {
           services.harmonia.cache = {
             enable = true;
+            settings = {
+              bind = "[::]:${toString settings.port}";
+            };
             signKeyPaths = [
-              config.clan.core.vars.generators.harmonia.files."key".path
+              config.clan.core.vars.generators."harmonia-${instanceName}".files."key".path
             ];
           };
 
-          services.nginx.virtualHosts.${host} = {
-            forceSSL = true;
+          networking.firewall.allowedTCPPorts = [ settings.port ];
 
-            locations."/".extraConfig = ''
-              proxy_pass http://127.0.0.1:5000;
-              proxy_set_header Host $host;
-              proxy_redirect http:// https://;
-              proxy_http_version 1.1;
-              proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-              proxy_set_header Upgrade $http_upgrade;
-              proxy_set_header Connection $connection_upgrade;
-            '';
-          };
-
-          clan.core.vars.generators.harmonia = {
+          clan.core.vars.generators."harmonia-${instanceName}" = {
             files."key".secret = true;
             files."key.pub".secret = false;
             runtimeInputs = [ pkgs.nix ];
             script = ''
-              nix-store --generate-binary-cache-key ${host}-1 "$out"/key "$out"/key.pub
+              nix-store --generate-binary-cache-key ${instanceName}-1 "$out"/key "$out"/key.pub
             '';
           };
         };
       };
   };
 
-  roles.default = {
+  roles.client = {
+    description = "Machines with this role will use the harmonia caches as substituters";
     perInstance =
       {
+        instanceName,
         meta,
         roles,
         ...
@@ -81,12 +66,13 @@
       let
         serverNames = lib.attrNames (roles.server.machines or { });
         servers = map (serverName: {
-          host = "${roles.server.machines.${serverName}.settings.subdomain}.${meta.domain}";
+          host = "${serverName}.${meta.domain}";
+          port = roles.server.machines.${serverName}.settings.port;
 
           pubkey = clanLib.getPublicValue {
             flake = directory;
             machine = serverName;
-            generator = "harmonia";
+            generator = "harmonia-${instanceName}";
             file = "key.pub";
           };
         }) serverNames;
@@ -94,7 +80,7 @@
       {
         nixosModule = {
           nix.settings = {
-            substituters = map (server: "https://${server.host}") servers;
+            substituters = map (server: "http://${server.host}:${toString server.port}?priority=10") servers;
             trusted-public-keys = map (server: server.pubkey) servers;
           };
         };

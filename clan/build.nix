@@ -33,9 +33,9 @@
 
   clan.inventory.instances.harmonia = {
     module.input = "self";
-    module.name = "@rpqt/harmonia";
+    module.name = "harmonia";
     roles.server.machines."renoir" = { };
-    roles.default.tags = [ "desktop" ];
+    roles.client.tags = [ "desktop" ];
   };
 
   clan.inventory.instances."trusted-nix-caches" = {
