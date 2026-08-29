@@ -6,6 +6,7 @@
     self.nixosModules.niri
     self.nixosModules.nix-defaults
     self.nixosModules.steam
+    self.nixosModules.support-clan-container-tests
     ../haze/syncthing.nix
 
     self.inputs.home-manager.nixosModules.home-manager
