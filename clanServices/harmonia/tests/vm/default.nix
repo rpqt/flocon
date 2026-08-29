@@ -56,11 +56,11 @@
     ''
       start_all()
 
+      # Check that harmonia is accessible from bob. This also starts the
+      # service when the pinned NixOS module uses socket activation.
+      bob.wait_until_succeeds("curl bob:5000/nix-cache-info")
       bob.wait_for_unit("harmonia")
       bob.succeed("systemctl status harmonia")
-
-      # Check that harmonia is accessible from bob
-      bob.wait_until_succeeds("curl bob:5000/nix-cache-info")
 
       # Check that harmonia is accessible from alice
       alice.wait_until_succeeds("curl bob:5000/nix-cache-info")
