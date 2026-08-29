@@ -30,8 +30,7 @@
     nixfmt
     nixpkgs-review
 
-    self.packages.${pkgs.stdenv.hostPlatform.system}.jailed-claude-code
-    t3code
+    self.packages.${pkgs.stdenv.hostPlatform.system}.jailed-copilot
   ];
 
   programs.direnv = {

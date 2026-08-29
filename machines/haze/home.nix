@@ -5,6 +5,7 @@
     common
     desktop
     dev
+    dev-desktop
     gamedev
     helix
     mail
