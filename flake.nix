@@ -132,5 +132,10 @@
 
     dankcalendar.url = "github:AvengeMedia/dankcalendar";
     dankcalendar.inputs.nixpkgs.follows = "nixpkgs";
+
+    jailed-agents.url = "github:andersonjoseph/jailed-agents";
+    jailed-agents.inputs.jail-nix.follows = "jail-nix";
+    jailed-agents.inputs.llm-agents.follows = "llm-agents";
+    jailed-agents.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
