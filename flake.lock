@@ -478,11 +478,11 @@
     },
     "jail-nix": {
       "locked": {
-        "lastModified": 1776230864,
-        "narHash": "sha256-YsEjjdOsGEzTeD+iT7ONh071BqWAOQWpzYVei3okAXE=",
+        "lastModified": 1783532714,
+        "narHash": "sha256-2MC7ivWBgyhHh6WBIvj1LRz00s8mZTti0iVyqeF+K/s=",
         "owner": "~alexdavid",
         "repo": "jail.nix",
-        "rev": "404e7da9da5ab9aa643666682b2ba1312fa5fbe8",
+        "rev": "e9210ebaa4b264cc1710a2a23254cc0402c34d0f",
         "type": "sourcehut"
       },
       "original": {
@@ -505,11 +505,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787928315,
-        "narHash": "sha256-1MOH40pENMUY58tMbIew3Lcex2t7ooDT8QH7/y/wpNM=",
+        "lastModified": 1788015110,
+        "narHash": "sha256-ce8sG78TYLFd+4yEv6qEP3HEf3Djlud1c/z2yRhp8O4=",
         "owner": "andersonjoseph",
         "repo": "jailed-agents",
-        "rev": "0f0aeb65caa31ef4663db4dedb13d68649a0aefe",
+        "rev": "56c65fcc7e3ef4104f16306e0e5cca64a5d4753c",
         "type": "github"
       },
       "original": {
@@ -557,11 +557,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1788003851,
-        "narHash": "sha256-hkxOoWhJJUuw1Y5F2xbP4XnAVzga6YWn1i4anPj2naw=",
+        "lastModified": 1788032467,
+        "narHash": "sha256-Y8SQcfcJGE9JZIoys7rIZ4bxk3OMoQ4U1GJVTYcw3nM=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "1a55ca93bfa39fc7f97e5e0e87f064b0daf6e303",
+        "rev": "6579917589cb9541c2dd86f7ba8c9c2b348b2544",
         "type": "github"
       },
       "original": {
@@ -704,11 +704,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1787917367,
-        "narHash": "sha256-FCFmTnV7UQog1JWm0TvySlBnHBnyt+g6BlhUUFdE8SE=",
+        "lastModified": 1788011341,
+        "narHash": "sha256-lf3wInNIURNoFZCch8ckkujaQ+HaSl3upVd7JL91n7w=",
         "owner": "Mic92",
         "repo": "nixbot",
-        "rev": "660d7182cbabd2ca751d59d242c816d14038b0d1",
+        "rev": "243d97fe4f18d9824e86ab298e5611599b33c1d3",
         "type": "github"
       },
       "original": {
