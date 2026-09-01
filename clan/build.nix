@@ -3,31 +3,23 @@
     module.input = "self";
     module.name = "@rpqt/nixbot";
 
-    roles.default.machines.verbena.settings = {
+    roles.default.machines.renoir.settings = {
       oidcDomain = "auth.rpqt.fr";
       domain = "nixbot.rpqt.fr";
+      clientId = "nixbot";
       admins = [ "oidc:auth.rpqt.fr:rpqt" ];
     };
-
-    roles.default.extraModules = [
-      {
-        services.nixbot = {
-          buildSystems = [ ]; # Don't build, defer to remote builders
-          evalWorkerCount = 2;
-          evalMaxMemorySize = 2096; # per-worker memory limit in MiB
-        };
-      }
-    ];
+    roles.proxy.machines.verbena = { };
   };
 
   clan.inventory.instances.tribuchet = {
     module.input = "self";
     module.name = "tribuchet";
-    roles.hub.machines."verbena".settings = {
-      host = "verbena.val";
+    roles.hub.machines."renoir".settings = {
+      host = "renoir.val";
     };
     roles.worker.machines = {
-      renoir = { };
+      verbena = { };
     };
   };
 

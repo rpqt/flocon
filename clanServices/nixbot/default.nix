@@ -1,22 +1,45 @@
 { self, ... }:
-{ lib, ... }:
+{
+  clanLib,
+  lib,
+  directory,
+  ...
+}:
 {
   _class = "clan.service";
   manifest.name = "nixbot";
-  manifest.exports.out = [ "auth" ];
+  manifest.exports.out = [
+    "auth"
+    "endpoints"
+  ];
+
+  manifest.constraints.roles.default.maxMachines = 1;
+  manifest.constraints.roles.default.minMachines = 1;
+  manifest.constraints.roles.proxy.maxMachines = 1;
+  manifest.constraints.roles.proxy.minMachines = 1;
+
+  # TODO: test TLS with Clan PKI
 
   roles.default = {
     interface.options = {
       domain = lib.mkOption {
         type = lib.types.str;
-        description = "Domain name under which the frontend is reachable";
-        example = "https://nixbot.example.com";
+        description = "Public hostname for nixbot (TLS via ACME or PKI)";
+        example = "nixbot.example.com";
       };
+
       oidcDomain = lib.mkOption {
         type = lib.types.str;
         description = "OIDC domain used for authentication";
         example = "auth.example.com";
       };
+
+      clientId = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "OIDC client ID. Default to nixbot-<instanceName>.";
+      };
+
       admins = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         description = "List of usernames allowed to authenticate to the frontend";
@@ -24,11 +47,13 @@
           "oidc:auth.example.com:rpqt"
         ];
       };
+
       topic = lib.mkOption {
         type = lib.types.str;
         description = "Name of the topic attached to repositories that should be built";
         example = "buildbot-nix";
       };
+
       nginx.enableACME = lib.mkOption {
         type = lib.types.bool;
         description = "Request a TLS certificate for the nginx virtual host";
@@ -38,18 +63,33 @@
 
     perInstance =
       {
+        instanceName,
         settings,
         mkExports,
         ...
       }:
       let
-        clientId = "nixbot";
+        clientId = if settings.clientId != null then settings.clientId else "nixbot-${instanceName}";
+
+        oidcVarsGenerator = {
+          share = true;
+          files.client_secret = { };
+          files.client_secret_hash = { };
+          script = ''
+            mkdir -p $out
+            openssl rand -hex 32 > $out/client_secret
+            authelia crypto hash generate argon2 --password "$(cat $out/client_secret)" \
+              | sed 's/^Digest: //' > $out/client_secret_hash
+          '';
+        };
       in
       {
         exports = mkExports {
+          endpoints.hosts = [ settings.domain ];
+
           auth.client = {
             inherit clientId;
-            clientName = "Nixbot";
+            clientName = "Nixbot (${instanceName})";
             redirectUris = [ "https://${settings.domain}/auth/oidc/callback" ];
             public = false;
             scopes = [
@@ -58,24 +98,24 @@
               "profile"
             ];
           };
-          auth.varsGenerator = {
-            share = true;
-            files.client_secret = { };
-            files.client_secret_hash = { };
-            script = ''
-              mkdir -p $out
-              openssl rand -hex 32 > $out/client_secret
-              authelia crypto hash generate argon2 --password "$(cat $out/client_secret)" \
-                | sed 's/^Digest: //' > $out/client_secret_hash
-            '';
-          };
+
+          auth.varsGenerator = oidcVarsGenerator;
         };
 
         nixosModule =
           {
             config,
+            pkgs,
             ...
           }:
+          let
+            internalAddress = lib.head config.clan.core.networking.internalListenAddresses;
+            listenAddress =
+              if builtins.match ".*:.*:.*" internalAddress != null then
+                "[${internalAddress}]"
+              else
+                internalAddress;
+          in
           {
             imports = [
               self.inputs.nixbot.nixosModules.nixbot
@@ -83,7 +123,9 @@
 
             services.nixbot = {
               enable = true;
-              inherit (settings) domain admins nginx;
+              inherit (settings) domain admins;
+              nginx.enable = false;
+              useHTTPS = true;
 
               oidc = {
                 enable = true;
@@ -108,6 +150,30 @@
               };
             };
 
+            systemd.sockets.nixbot.socketConfig.ListenStream =
+              lib.mkForce "${listenAddress}:${toString config.services.nixbot.port}";
+
+            # TEMP: nixbot health check uses 127.0.0.1, so override it with the actual listen address
+            # Maybe it should just listen everywhere and filter with the firewall instead?
+            systemd.services.nixbot.serviceConfig.ExecStartPost = lib.mkForce (
+              pkgs.writeShellScript "nixbot-health" ''
+                for _ in $(${pkgs.coreutils}/bin/seq 60); do
+                  if ${pkgs.curl}/bin/curl -fsS --max-time 5 \
+                    "http://${listenAddress}:${toString config.services.nixbot.port}/health" >/dev/null; then
+                    exit 0
+                  fi
+                  ${pkgs.coreutils}/bin/sleep 1
+                done
+                echo "nixbot did not become healthy" >&2
+                exit 1
+              ''
+            );
+
+            networking.firewall.allowedTCPPorts = [ config.services.nixbot.port ];
+
+            # TODO: decouple from authelia
+            clan.core.vars.generators."authelia-oidc-${clientId}" = oidcVarsGenerator;
+
             clan.core.vars.generators.nixbot = {
               prompts.api-token = {
                 description = "Gitea API token";
@@ -123,6 +189,48 @@
                 description = "OAuth client secret";
                 type = "hidden";
                 persist = true;
+              };
+            };
+
+            # TODO:
+            # clan.core.state."nixbot-${instanceName}".folders = [];
+          };
+      };
+  };
+
+  roles.proxy = {
+    perInstance =
+      {
+        roles,
+        ...
+      }:
+      {
+        nixosModule =
+          { config, ... }:
+          let
+            nixbotMachineName = builtins.head (builtins.attrNames roles.default.machines);
+            nixbotSettings = roles.default.machines.${nixbotMachineName}.settings;
+            nixbotConfig = self.nixosConfigurations.${nixbotMachineName}.config;
+            internalAddress = lib.head nixbotConfig.clan.core.networking.internalListenAddresses;
+            targetAddress =
+              if builtins.match ".*:.*:.*" internalAddress != null then
+                "[${internalAddress}]"
+              else
+                internalAddress;
+          in
+          {
+            services.nginx.virtualHosts.${nixbotSettings.domain} = {
+              forceSSL = lib.mkIf nixbotSettings.nginx.enableACME true;
+              enableACME = lib.mkIf nixbotSettings.nginx.enableACME true;
+              locations."/" = {
+                proxyPass = "http://${targetAddress}:${toString nixbotConfig.services.nixbot.port}";
+                extraConfig = ''
+                  client_max_body_size 25m;
+                  proxy_connect_timeout 120s;
+                  proxy_send_timeout 120s;
+                  proxy_read_timeout 3600s;
+                  proxy_buffering off;
+                '';
               };
             };
           };
