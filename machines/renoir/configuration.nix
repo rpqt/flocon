@@ -38,5 +38,7 @@
     }
   ];
 
+  users.users.rpqt.extraGroups = [ "dialout" ]; # Arduino
+
   time.timeZone = "Europe/Paris";
 }
