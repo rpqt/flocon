@@ -128,7 +128,7 @@
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
     nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
 
-    helix-notes.url = "git+https://codeberg.org/rpqt/HelixNotes.git";
+    helix-notes.url = "gitlab:ArkHost/HelixNotes";
     helix-notes.inputs.nixpkgs.follows = "nixpkgs";
 
     dankcalendar.url = "github:AvengeMedia/dankcalendar";
