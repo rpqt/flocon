@@ -124,6 +124,9 @@
 
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
+    repkgs.url = "github:Mic92/repkgs";
+    repkgs.inputs.nixpkgs.follows = "nixpkgs";
+
     srvos.url = "github:nix-community/srvos";
     srvos.inputs.nixpkgs.follows = "nixpkgs";
 

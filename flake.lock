@@ -836,6 +836,26 @@
         "type": "github"
       }
     },
+    "repkgs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1789567119,
+        "narHash": "sha256-r1qAuVjb9zW9of9/lDO//Jfld29dRZe1p6G1iAkTQGM=",
+        "owner": "Mic92",
+        "repo": "repkgs",
+        "rev": "4bf43a8cfbcbb3dbf342b4d25b6de40528c0f84b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Mic92",
+        "repo": "repkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "buildbot-nix": "buildbot-nix",
@@ -856,6 +876,7 @@
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "repkgs": "repkgs",
         "srvos": "srvos",
         "terranix": "terranix",
         "treefmt-nix": "treefmt-nix",
