@@ -18,6 +18,7 @@
           "admins"
           "users"
           "nixbot-users"
+          "punchcard-punchcard-users"
         ];
       };
     };
