@@ -54,6 +54,20 @@
         example = "buildbot-nix";
       };
 
+      evalWorkerCount = lib.mkOption {
+        type = lib.types.nullOr lib.types.int;
+        description = "Number of concurrent evaluation workers";
+        default = null;
+        example = 2;
+      };
+
+      evalMaxMemorySize = lib.mkOption {
+        type = lib.types.nullOr lib.types.int;
+        description = "Memory limit per evaluation worker in MiB";
+        default = null;
+        example = 4096;
+      };
+
       nginx.enableACME = lib.mkOption {
         type = lib.types.bool;
         description = "Request a TLS certificate for the nginx virtual host";
@@ -85,7 +99,7 @@
       in
       {
         exports = mkExports {
-          endpoints.hosts = [ settings.domain ];
+          # endpoints.hosts = [ settings.domain ];
 
           auth.client = {
             inherit clientId;
@@ -123,7 +137,10 @@
 
             services.nixbot = {
               enable = true;
-              inherit (settings) domain admins;
+              inherit (settings)
+                admins
+                domain
+                ;
               nginx.enable = false;
               useHTTPS = true;
 
@@ -148,6 +165,10 @@
                 userAllowlist = [ "rpqt" ];
                 topic = "build-with-nixbot";
               };
+            }
+            // {
+              evalWorkerCount = lib.mkIf (settings.evalWorkerCount != null) settings.evalWorkerCount;
+              evalMaxMemorySize = lib.mkIf (settings.evalMaxMemorySize != null) settings.evalMaxMemorySize;
             };
 
             systemd.sockets.nixbot.socketConfig.ListenStream =
