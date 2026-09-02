@@ -19,7 +19,6 @@
       host = "renoir.val";
     };
     roles.worker.machines = {
-      verbena = { };
     };
   };
 
