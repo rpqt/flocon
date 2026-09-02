@@ -36,14 +36,19 @@
           }:
           let
             host = settings.host;
+            internalAddress = lib.head config.clan.core.networking.internalListenAddresses;
+            listenAddress =
+              if builtins.match ".*:.*:.*" internalAddress != null then
+                "[${internalAddress}]"
+              else
+                internalAddress;
           in
           {
             imports = [ self.inputs.tribuchet.nixosModules.default ];
 
             services.tribuchet-hub = {
               enable = true;
-              listenAddress = "[200:b038:ab12:ac69:8675:7e47:41f4:12f4]"; # DEBUG
-              openFirewall = true; # TODO: remove
+              inherit listenAddress;
               externalBuilders = {
                 enable = true;
                 systems = [
@@ -54,8 +59,7 @@
               settings = { };
             };
 
-            # TODO: decouple from yggdrasil
-            networking.firewall.interfaces."ygg".allowedTCPPorts = [ config.services.tribuchet-hub.port ];
+            networking.firewall.allowedTCPPorts = [ config.services.tribuchet-hub.port ];
 
             systemd.services.tribuchet-hub.serviceConfig.LoadCredential = [
               "hub.key:${config.clan.core.vars.generators.tribuchet-hub.files."hub.key".path}"
