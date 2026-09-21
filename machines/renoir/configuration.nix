@@ -7,7 +7,7 @@
   imports = [
     self.nixosModules.atuin-config
     self.nixosModules.nix-defaults
-    self.nixosModules.repkgs
+    # self.nixosModules.repkgs
     self.nixosModules.support-clan-container-tests
     ../haze/syncthing.nix
 
