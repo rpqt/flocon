@@ -22,7 +22,6 @@
   programs.dms-shell = {
     enable = true;
     plugins = {
-      dankBatteryAlerts.enable = config.services.upower.enable;
       dankHooks.enable = true;
       dankKDEConnect.enable = true;
       musicLyrics.enable = true;
