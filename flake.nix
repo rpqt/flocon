@@ -13,6 +13,7 @@
         clan-core.flakeModules.default
         clan-core.flakeModules.testModule
         inputs.home-manager.flakeModules.home-manager
+        inputs.pkgs-by-name-for-flake-parts.flakeModule
         ./clan/flake-module.nix
         ./clanServices/flake-module.nix
         ./devShells/flake-module.nix
@@ -37,6 +38,8 @@
           ...
         }:
         {
+          pkgsDirectory = ./pkgs;
+
           checks =
             let
               nixosMachines =
@@ -140,5 +143,6 @@
     tribuchet.url = "github:Mic92/tribuchet";
     tribuchet.inputs.nixpkgs.follows = "nixpkgs";
     tribuchet.inputs.treefmt-nix.follows = "treefmt-nix";
+    pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
   };
 }
