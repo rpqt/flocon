@@ -1,5 +1,7 @@
 local-zone: "val." transparent
 local-data: "actual.val. CNAME renoir.val."
 local-data: "assistant.val. CNAME genepi.val."
+local-data: "indexd.val. CNAME renoir.val."
+local-data: "indexd-app.val. CNAME renoir.val."
 local-data: "grafana.val. CNAME renoir.val."
 local-data: "vaultwarden.val. CNAME verbena.val."
