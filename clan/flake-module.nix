@@ -9,6 +9,7 @@
     ./home-assistant.nix
     ./machines.nix
     ./indexd.nix
+    ./walletd.nix
     ./monitoring.nix
     ./network.nix
     # ./punchcard.nix
