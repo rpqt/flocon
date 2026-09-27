@@ -8,6 +8,7 @@
     ./garage.nix
     ./home-assistant.nix
     ./machines.nix
+    ./indexd.nix
     ./monitoring.nix
     ./network.nix
     # ./punchcard.nix
