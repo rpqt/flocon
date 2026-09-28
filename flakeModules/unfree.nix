@@ -10,6 +10,11 @@
           "github-copilot-cli"
           "obsidian"
         ];
+
+      config.permittedInsecurePackages = [
+        # Private repositories are insecure: traffic between nodes is not encrypted and not authenticated.
+        "radicle-node-1.10.3"
+      ];
     };
   };
 }
