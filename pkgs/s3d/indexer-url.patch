@@ -1,0 +1,30 @@
+diff --git a/cmd/s3d/config.go b/cmd/s3d/config.go
+--- a/cmd/s3d/config.go
++++ b/cmd/s3d/config.go
+@@ -60,6 +60,8 @@ type (
+ 
+ 	// Config contains the configuration for S3d.
+ 	Config struct {
++		// IndexerURL selects the indexer used when registering with login.
++		IndexerURL string `yaml:"indexerURL,omitempty"`
+ 		ApiAddress string `yaml:"apiAddress"`
+ 		// ApiHttpsAddress is the address the S3 API is served on over TLS, using
+ 		// a self-signed certificate generated at startup. HTTPS is disabled when
+diff --git a/cmd/s3d/login.go b/cmd/s3d/login.go
+--- a/cmd/s3d/login.go
++++ b/cmd/s3d/login.go
+@@ -55,9 +55,12 @@ func runLoginCmd(ctx context.Context, configPath string) {
+ 		checkFatalError("failed to check app key", err)
+ 	}
+ 
+-	indexerURL := readInput("Indexer URL (default: https://sia.storage)")
++	indexerURL := cfg.IndexerURL
+ 	if indexerURL == "" {
+-		indexerURL = "https://sia.storage"
++		indexerURL = readInput("Indexer URL (default: https://sia.storage)")
++		if indexerURL == "" {
++			indexerURL = "https://sia.storage"
++		}
+ 	}
+ 
+ 	phrase := promptRecoveryPhrase()
