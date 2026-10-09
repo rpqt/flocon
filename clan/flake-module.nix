@@ -8,11 +8,10 @@
     ./garage.nix
     ./home-assistant.nix
     ./machines.nix
-    ./indexd.nix
-    ./walletd.nix
     ./monitoring.nix
     ./network.nix
     # ./punchcard.nix
+    ./sia.nix
     ./sshd.nix
     ./syncthing.nix
     ./users.nix
