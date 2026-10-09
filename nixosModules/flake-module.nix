@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, self, ... }:
 {
   flake.nixosModules =
     (
@@ -14,6 +14,14 @@
       )
     )
     // {
+      s3d = { pkgs, ... }: {
+        imports = [
+          (lib.modules.importApply ./s3d.nix {
+            s3d = self.packages.${pkgs.stdenv.hostPlatform.system}.s3d;
+          })
+        ];
+      };
+
       server.imports = [
         ./motd.nix
       ];
