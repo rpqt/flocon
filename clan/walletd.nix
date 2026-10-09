@@ -3,5 +3,11 @@
     module.input = "self";
     module.name = "@rpqt/walletd";
     roles.default.machines.haze = { };
+    roles.default.machines.verso = { };
+    roles.default.extraModules = [
+      {
+        services.walletd.settings.checkpoint = "530000::0000000000000000abb98e3b587fba3a0c4e723ac1e078e9d6a4d13d1d131a2c";
+      }
+    ];
   };
 }
