@@ -11,9 +11,9 @@ There are two roles:
 inventory = {
 
   machines = {
-    server01.tags.server = {};
-    server02.tags.server = {};
-    metrics.tags.server = {}; # metrics collector
+    server01.tags = [ "server" ];
+    server02.tags = [ "server" ];
+    metrics.tags = [ "server" ]; # metrics collector
   };
 
   instances = {
