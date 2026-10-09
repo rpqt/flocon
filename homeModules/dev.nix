@@ -36,6 +36,7 @@ in
 
     self.inputs.llm-agents.packages.${system}.omp
 
+    self.packages.${system}.jailed-claude-code
     self.packages.${system}.jailed-copilot
   ];
 
