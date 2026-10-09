@@ -2,8 +2,12 @@
   self,
   config,
   pkgs,
+  system,
   ...
 }:
+let
+  system = pkgs.stdenv.hostPlatform.system;
+in
 {
   imports = [
     ./cli.nix
@@ -30,7 +34,9 @@
     nixfmt
     nixpkgs-review
 
-    self.packages.${pkgs.stdenv.hostPlatform.system}.jailed-copilot
+    self.inputs.llm-agents.packages.${system}.omp
+
+    self.packages.${system}.jailed-copilot
   ];
 
   programs.direnv = {
