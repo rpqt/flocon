@@ -16,4 +16,14 @@
     module.name = "@rpqt/indexd";
     roles.default.machines.renoir = { };
   };
+
+  clan.inventory.instances.s3d = {
+    module.input = "self";
+    module.name = "@rpqt/s3d";
+    roles.default.machines.renoir.settings = {
+      indexerURL = "https://indexd-app.val";
+      s3Subdomain = "s3d";
+      adminSubdomain = "s3d-admin";
+    };
+  };
 }
