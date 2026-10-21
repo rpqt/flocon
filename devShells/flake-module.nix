@@ -18,6 +18,7 @@
           inputs'.nixbot.packages.nixbot-cli
 
           # Infra
+          pkgs.awscli2
           pkgs.garage
           pkgs.opentofu
           pkgs.selfci
