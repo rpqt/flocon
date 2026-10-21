@@ -1,5 +1,10 @@
 local-zone: "val." transparent
 local-data: "actual.val. CNAME renoir.val."
+local-data: "api.ente.val. CNAME renoir.val."
+local-data: "accounts.ente.val. CNAME renoir.val."
+local-data: "albums.ente.val. CNAME renoir.val."
+local-data: "cast.ente.val. CNAME renoir.val."
+local-data: "photos.ente.val. CNAME renoir.val."
 local-data: "assistant.val. CNAME genepi.val."
 local-data: "indexd.val. CNAME renoir.val."
 local-data: "indexd-app.val. CNAME renoir.val."
