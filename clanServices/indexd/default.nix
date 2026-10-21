@@ -71,6 +71,9 @@
           };
         };
 
+        # indexd requires PostgreSQL 18
+        services.postgresql.package = pkgs.postgresql_18;
+
         clan.core.postgresql = {
           enable = true;
           users.indexd = { };
