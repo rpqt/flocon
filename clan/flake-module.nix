@@ -5,6 +5,7 @@
     ./auth.nix
     ./backups.nix
     ./build.nix
+    ./ente.nix
     ./garage.nix
     ./home-assistant.nix
     ./machines.nix
