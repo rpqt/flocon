@@ -20,6 +20,8 @@
     }
   ];
 
+  boot.loader.grub.configurationLimit = 10;
+
   time.timeZone = "Europe/Paris";
 
   environment.systemPackages = [
