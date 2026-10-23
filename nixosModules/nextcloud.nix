@@ -11,15 +11,12 @@ in
     enable = true;
     hostName = fqdn;
     https = true;
-    package = pkgs.nextcloud34;
+    package = pkgs.nextcloud35;
     config = {
       dbtype = "pgsql";
       dbuser = "nextcloud";
       dbhost = "/run/postgresql";
       dbname = "nextcloud";
-      # admin user is only for the initial setup
-      adminuser = "root";
-      adminpassFile = config.clan.core.vars.generators.nextcloud.files.admin-password.path;
       objectstore.s3 = {
         enable = true;
         bucket = "nextcloud";
@@ -56,15 +53,6 @@ in
   services.nginx.virtualHosts.${config.services.nextcloud.hostName} = {
     forceSSL = true;
     enableACME = true;
-  };
-
-  clan.core.vars.generators.nextcloud = {
-    prompts.admin-password = {
-      description = "nextcloud admin password";
-      type = "hidden";
-      persist = true;
-    };
-    files.admin-password.owner = "nextcloud";
   };
 
   clan.core.vars.generators.nextcloud-s3-storage = {
