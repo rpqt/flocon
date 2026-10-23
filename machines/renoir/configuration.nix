@@ -1,12 +1,9 @@
-{
-  self,
-  pkgs,
-  ...
-}:
+{ self, ... }:
 {
   imports = [
     self.nixosModules.atuin-config
     self.nixosModules.nix-defaults
+    self.nixosModules.renovate
     # self.nixosModules.repkgs
     self.nixosModules.support-clan-container-tests
     ../haze/syncthing.nix

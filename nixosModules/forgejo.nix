@@ -1,8 +1,18 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   cfg = config.services.forgejo;
+  renovateToken = config.clan.core.vars.generators.forgejo-renovate-token.files;
 in
 {
+  imports = [
+    ./vars/forgejo-renovate-token.nix
+  ];
+
   services.forgejo = {
     enable = true;
     lfs.enable = true;
@@ -59,6 +69,68 @@ in
       persist = true;
     };
   };
+
+  # Declaratively create the renovate user and import its pre-generated token
+  systemd.services.forgejo-renovate-user = {
+    description = "Provision the renovate Forgejo user";
+    after = [ "forgejo.service" ];
+    requires = [ "forgejo.service" ];
+    wantedBy = [ "multi-user.target" ];
+    restartTriggers = [ renovateToken.hash.value ];
+    path = [
+      cfg.package
+      pkgs.sqlite
+    ];
+    environment = {
+      USER = cfg.user;
+      HOME = cfg.stateDir;
+      FORGEJO_WORK_DIR = cfg.stateDir;
+      FORGEJO_CUSTOM = cfg.customDir;
+    };
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      User = cfg.user;
+      Group = cfg.group;
+    };
+    script = ''
+      if ! forgejo admin user list | awk 'NR > 1 { print $2 }' | grep -qx renovate; then
+        forgejo admin user create \
+          --username renovate \
+          --email renovate@rpqt.fr \
+          --random-password \
+          --must-change-password=false \
+          > /dev/null # don't leak the random password in the journal
+      fi
+
+      # Replace any previous renovate token with the one from clan vars
+      sqlite3 -bail ${cfg.database.path} <<'EOF'
+      .timeout 10000
+      BEGIN;
+      DELETE FROM access_token
+        WHERE name = 'renovate'
+          AND uid = (SELECT id FROM user WHERE lower_name = 'renovate')
+          AND token_hash != '${renovateToken.hash.value}';
+      INSERT INTO access_token
+        (uid, name, token_hash, token_salt, token_last_eight, scope,
+         created_unix, updated_unix, resource_all_repos)
+        SELECT id, 'renovate', '${renovateToken.hash.value}', '${renovateToken.salt.value}',
+               '${renovateToken.last-eight.value}', 'write:repository,write:issue,read:user,read:organization',
+               unixepoch(), unixepoch(), 1
+        FROM user
+        WHERE lower_name = 'renovate'
+          AND NOT EXISTS (SELECT 1 FROM access_token WHERE token_hash = '${renovateToken.hash.value}');
+      COMMIT;
+      EOF
+    '';
+  };
+
+  assertions = [
+    {
+      assertion = cfg.database.type == "sqlite3";
+      message = "forgejo-renovate-user only knows how to import tokens into a sqlite3 database";
+    }
+  ];
 
   clan.core.state.forgejo.folders = [ config.services.forgejo.stateDir ];
 
