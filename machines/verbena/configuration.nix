@@ -58,5 +58,15 @@
     443
   ];
 
+  services.nginx.virtualHosts = {
+    "rpqt.fr" = {
+      forceSSL = true;
+      enableACME = true;
+      locations."/" = {
+        proxyPass = "http://localhost:3902";
+      };
+    };
+  };
+
   security.acme.acceptTerms = true;
 }
