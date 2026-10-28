@@ -79,6 +79,8 @@ in
     restartTriggers = [ renovateToken.hash.value ];
     path = [
       cfg.package
+      pkgs.coreutils
+      pkgs.gawk
       pkgs.sqlite
     ];
     environment = {
@@ -138,7 +140,7 @@ in
     enableACME = true;
     forceSSL = true;
     locations."/" = {
-      proxyPass = "http://localhost:${builtins.toString (cfg.settings.server.HTTP_PORT)}";
+      proxyPass = "http://localhost:${toString (cfg.settings.server.HTTP_PORT)}";
     };
   };
 
