@@ -2,10 +2,6 @@
 {
   resource.hcloud_zone_rrset =
     let
-      sourcehut_pages = {
-        ipv4 = "46.23.81.157";
-        ipv6 = "2a03:6000:1813:1337::157";
-      };
       zone = config.resource.hcloud_zone.rpqt_fr "name";
     in
     {
@@ -13,14 +9,14 @@
         inherit zone;
         name = "@";
         type = "A";
-        records = [ { value = sourcehut_pages.ipv4; } ];
+        records = [ { value = infra.machines.verbena.ipv4; } ];
       };
 
       aaaa = {
         inherit zone;
         name = "@";
         type = "AAAA";
-        records = [ { value = sourcehut_pages.ipv6; } ];
+        records = [ { value = infra.machines.verbena.ipv6; } ];
       };
 
       cloud_a = {
