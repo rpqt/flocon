@@ -29,4 +29,8 @@
   };
 
   programs.dux-calendar.enable = true;
+
+  programs.dux-files.enable = true;
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
 }
