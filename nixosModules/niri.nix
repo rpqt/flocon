@@ -19,7 +19,7 @@
 
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
-  programs.dms-shell = {
+  programs.dux-shell = {
     enable = true;
     plugins = {
       dankHooks.enable = true;
