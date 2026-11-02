@@ -27,4 +27,6 @@
       musicLyrics.enable = true;
     };
   };
+
+  programs.dux-calendar.enable = true;
 }
