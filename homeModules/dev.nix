@@ -36,6 +36,7 @@ in
 
     self.packages.${system}.jailed-claude-code
     self.packages.${system}.jailed-copilot
+    self.packages.${system}.jailed-opencode2
   ];
 
   programs.direnv = {

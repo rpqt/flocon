@@ -21,5 +21,9 @@
         enableNix = true;
         fwdEnv = [ "COLORTERM" ];
       };
+
+      packages.jailed-opencode2 = inputs.jailed-agents.lib.${system}.makeJailedOpencode2 {
+        enableNix = true;
+      };
     };
 }
