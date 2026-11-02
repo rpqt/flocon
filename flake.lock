@@ -180,43 +180,6 @@
         "type": "github"
       }
     },
-    "dank-qml-common": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794151087,
-        "narHash": "sha256-U8tfltFSLjvb+FqbRbydohaMFUt1MiHJqBMrcWCr6t4=",
-        "owner": "duxlabs-dev",
-        "repo": "dux-qml-common",
-        "rev": "b78c6fc861bcf1955d3db0c016779886add1f207",
-        "type": "github"
-      },
-      "original": {
-        "owner": "duxlabs-dev",
-        "repo": "dux-qml-common",
-        "type": "github"
-      }
-    },
-    "dankcalendar": {
-      "inputs": {
-        "dank-qml-common": "dank-qml-common",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794152961,
-        "narHash": "sha256-TKj5TwC7Xy+E/rZ9lxzpHVOUVAafDVgJFp0Y7lzz+30=",
-        "owner": "AvengeMedia",
-        "repo": "dankcalendar",
-        "rev": "bd70d74f3459f8a4bdb2b93b18ae5756ce66b729",
-        "type": "github"
-      },
-      "original": {
-        "owner": "AvengeMedia",
-        "repo": "dankcalendar",
-        "type": "github"
-      }
-    },
     "data-mesher": {
       "inputs": {
         "flake-parts": [
@@ -873,7 +836,6 @@
         "buildbot-nix": "buildbot-nix",
         "clan-community": "clan-community",
         "clan-core": "clan-core",
-        "dankcalendar": "dankcalendar",
         "direnv-instant": "direnv-instant",
         "dms-plugin-registry": "dms-plugin-registry",
         "flake-parts": "flake-parts",
