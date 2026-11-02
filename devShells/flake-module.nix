@@ -21,7 +21,6 @@
           pkgs.awscli2
           pkgs.garage_2
           pkgs.opentofu
-          pkgs.selfci
           pkgs.terraform-ls
 
           # VCS
