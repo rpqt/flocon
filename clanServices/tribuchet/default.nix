@@ -61,6 +61,14 @@
 
             networking.firewall.allowedTCPPorts = [ config.services.tribuchet-hub.port ];
 
+            # Binds to the internal (e.g. wireguard) address, which networkd must set up first
+            systemd.services.tribuchet-hub.after = lib.mkIf config.systemd.network.enable [
+              "systemd-networkd.service"
+            ];
+            systemd.services.tribuchet-hub.wants = lib.mkIf config.systemd.network.enable [
+              "systemd-networkd.service"
+            ];
+
             systemd.services.tribuchet-hub.serviceConfig.LoadCredential = [
               "hub.key:${config.clan.core.vars.generators.tribuchet-hub.files."hub.key".path}"
               "hub.crt:${config.clan.core.vars.generators.tribuchet-hub.files."hub.crt".path}"
