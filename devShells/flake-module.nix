@@ -19,7 +19,7 @@
 
           # Infra
           pkgs.awscli2
-          pkgs.garage
+          pkgs.garage_2
           pkgs.opentofu
           pkgs.selfci
           pkgs.terraform-ls
