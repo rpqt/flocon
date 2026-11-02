@@ -29,7 +29,13 @@
 
   programs.dux-calendar.enable = true;
 
-  programs.dux-files.enable = true;
+  programs.dux-files = {
+    enable = true;
+    portal.enable = true;
+  };
+
+  xdg.portal.config.common."org.freedesktop.impl.portal.FileChooser" = [ "dfiles" ];
+
   services.udisks2.enable = true;
   services.gvfs.enable = true;
 }
