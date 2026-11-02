@@ -20,7 +20,6 @@ in
   home.packages = with pkgs; [
     delta
     direnv
-    gh
     hut
     jujutsu
     nix-output-monitor
@@ -49,6 +48,8 @@ in
   programs.direnv-instant.enable = true;
 
   xdg.configFile."direnv/direnv.toml".source = "${config.dotfiles.path}/.config/direnv/direnv.toml";
+
+  programs.gh.enable = true;
 
   xdg.configFile."hut/config".source = "${config.dotfiles.path}/.config/hut/config";
   home.file.".ssh/config".source = "${config.dotfiles.path}/.ssh/config";
