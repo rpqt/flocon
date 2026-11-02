@@ -24,7 +24,6 @@
     plugins = {
       dankHooks.enable = true;
       dankKDEConnect.enable = true;
-      musicLyrics.enable = true;
     };
   };
 
