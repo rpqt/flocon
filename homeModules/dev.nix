@@ -19,7 +19,6 @@ in
 
   home.packages = with pkgs; [
     delta
-    direnv
     hut
     jujutsu
     nix-output-monitor
