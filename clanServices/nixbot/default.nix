@@ -174,6 +174,14 @@
             systemd.sockets.nixbot.socketConfig.ListenStream =
               lib.mkForce "${listenAddress}:${toString config.services.nixbot.port}";
 
+            # Binds to the internal (e.g. wireguard) address, which networkd must set up first
+            systemd.sockets.nixbot.after = lib.mkIf config.systemd.network.enable [
+              "systemd-networkd.service"
+            ];
+            systemd.sockets.nixbot.wants = lib.mkIf config.systemd.network.enable [
+              "systemd-networkd.service"
+            ];
+
             # TEMP: nixbot health check uses 127.0.0.1, so override it with the actual listen address
             # Maybe it should just listen everywhere and filter with the firewall instead?
             systemd.services.nixbot.serviceConfig.ExecStartPost = lib.mkForce (
