@@ -124,6 +124,8 @@
 
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
+    pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
+
     repkgs.url = "github:Mic92/repkgs";
     repkgs.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -140,6 +142,5 @@
     tribuchet.url = "github:Mic92/tribuchet";
     tribuchet.inputs.nixpkgs.follows = "nixpkgs";
     tribuchet.inputs.treefmt-nix.follows = "treefmt-nix";
-    pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
   };
 }
