@@ -13,6 +13,7 @@
       ];
       evalWorkerCount = 2;
       evalMaxMemorySize = 4096;
+      buildConcurrency = 4;
     };
     roles.proxy.machines.verbena = { };
   };

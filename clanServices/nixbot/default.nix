@@ -68,6 +68,13 @@
         example = 4096;
       };
 
+      buildConcurrency = lib.mkOption {
+        type = lib.types.nullOr lib.types.int;
+        description = "Maximum number of attributes built concurrently. Defaults to the CPU count.";
+        default = null;
+        example = 4;
+      };
+
       nginx.enableACME = lib.mkOption {
         type = lib.types.bool;
         description = "Request a TLS certificate for the nginx virtual host";
@@ -169,6 +176,7 @@
             // {
               evalWorkerCount = lib.mkIf (settings.evalWorkerCount != null) settings.evalWorkerCount;
               evalMaxMemorySize = lib.mkIf (settings.evalMaxMemorySize != null) settings.evalMaxMemorySize;
+              buildConcurrency = lib.mkIf (settings.buildConcurrency != null) settings.buildConcurrency;
             };
 
             systemd.sockets.nixbot.socketConfig.ListenStream =
