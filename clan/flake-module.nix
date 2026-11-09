@@ -1,4 +1,9 @@
-{ self, lib, ... }:
+{
+  self,
+  lib,
+  withSystem,
+  ...
+}:
 {
   imports = [
     ./actual.nix
@@ -36,6 +41,12 @@
     roles.default.extraModules = [
       self.nixosModules.common
       self.nixosModules.trusted-nix-caches
+      (
+        { config, ... }:
+        {
+          nixpkgs.pkgs = withSystem config.nixpkgs.hostPlatform.system ({ pkgs, ... }: pkgs);
+        }
+      )
     ];
   };
 

@@ -6,7 +6,7 @@
 {
   home.packages =
     let
-      llmPkgs = self.inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+      llmPkgs = pkgs.llm-agents;
       t3code = llmPkgs.t3code.override {
         providerPackages = with self.packages.${pkgs.stdenv.hostPlatform.system}; [
           jailed-claude-code

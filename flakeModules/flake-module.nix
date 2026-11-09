@@ -1,6 +1,6 @@
 {
   imports = [
     ./atuin.nix
-    ./unfree.nix
+    ./pkgs.nix
   ];
 }

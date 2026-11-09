@@ -32,7 +32,7 @@ in
     nixfmt
     nixpkgs-review
 
-    self.inputs.llm-agents.packages.${system}.omp
+    pkgs.llm-agents.omp
 
     self.packages.${system}.jailed-claude-code
     self.packages.${system}.jailed-copilot
