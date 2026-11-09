@@ -42,9 +42,7 @@
   clan.core.settings.state-version.enable = true;
 
   environment.systemPackages = [
-    pkgs.linux-wifi-hotspot
     pkgs.typst
-    pkgs.anki
   ];
 
   nixpkgs.config.allowUnfree = true;
