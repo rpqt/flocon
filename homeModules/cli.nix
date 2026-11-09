@@ -25,6 +25,7 @@ in
 
   home.packages = with pkgs; [
     age
+    age-plugin-openpgp-card
     age-plugin-yubikey
     bottom
     btop
