@@ -27,6 +27,7 @@
       ];
 
       common.imports = [
+        ./vars-secrets-before-networkd.nix
         {
           users.mutableUsers = lib.mkDefault false;
           services.userborn.enable = lib.mkDefault true;
