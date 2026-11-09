@@ -23,9 +23,9 @@ in
     jujutsu
     nix-output-monitor
     python3
-    radicle-desktop
-    radicle-node
-    radicle-tui
+    # radicle-desktop
+    # radicle-node
+    # radicle-tui
     typescript-language-server
     nil # Nix language server
     nixd
