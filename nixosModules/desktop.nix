@@ -48,7 +48,7 @@
   hardware.bluetooth.enable = true;
 
   services.displayManager = {
-    dms-greeter = {
+    dux-greeter = {
       enable = true;
       compositor.name = "niri";
       configHome = "/home/rpqt";
