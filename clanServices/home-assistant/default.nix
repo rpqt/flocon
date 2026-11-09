@@ -36,6 +36,9 @@
                 "isal"
                 # Shelly Plug
                 "shelly"
+                # Intuis (ex Muller Intuitiv) radiators, locally via HomeKit.
+                # Discovery needs mDNS (UDP 5353) open on the LAN interface.
+                "homekit_controller"
               ];
               config = {
                 default_config = { };

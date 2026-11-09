@@ -16,6 +16,8 @@ in
       # For fast zlib compression
       "isal"
       "shelly"
+      # Radiateur
+      "netatmo"
     ];
     config = {
       default_config = { };
