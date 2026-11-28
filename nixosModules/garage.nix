@@ -27,12 +27,13 @@ in
       s3_api = {
         api_bind_addr = "[::]:${toString s3_port}";
         s3_region = "garage";
-        root_domain = ".s3.garage.home.rpqt.fr";
+        root_domain = ".s3.garage.val";
+        public_endpoint = "https://s3.rpqt.fr";
       };
 
       s3_web = {
         bind_addr = "127.0.0.1:${toString web_port}";
-        root_domain = ".web.garage.home.rpqt.fr";
+        root_domain = ".web.garage.val";
       };
 
       admin = {
