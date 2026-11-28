@@ -35,6 +35,12 @@ in
 
       # Create a repository by pushing to it
       repository.ENABLE_PUSH_CREATE_USER = true;
+
+      "markup.djot" = {
+        ENABLED = true;
+        FILE_EXTENSIONS = ".dj,.djot";
+        RENDER_COMMAND = "${pkgs.jotdown}/bin/jotdown";
+      };
     };
   };
 
