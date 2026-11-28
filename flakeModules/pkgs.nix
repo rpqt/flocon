@@ -12,6 +12,7 @@
           allowUnfreePredicate =
             pkg:
             builtins.elem (lib.getName pkg) [
+              "aseprite"
               "beeper"
               "claude-code"
               "discord"
