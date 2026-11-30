@@ -9,11 +9,22 @@
       clientId = "nixbot";
       admins = [
         "gitea:rpqt"
+        "github:rpqt"
         "oidc:auth.rpqt.fr:rpqt"
       ];
       evalWorkerCount = 2;
       evalMaxMemorySize = 4096;
       buildConcurrency = 4;
+      github = {
+        enable = true;
+        # Create at https://github.com/settings/apps/new, then set its ID here
+        appId = null;
+        userAllowlist = [ "rpqt" ];
+        repoAllowlist = [
+          "rpqt/flocon"
+        ];
+        topic = "build-with-nixbot";
+      };
     };
     roles.proxy.machines.verbena = { };
   };
