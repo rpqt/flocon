@@ -54,6 +54,42 @@
         example = "buildbot-nix";
       };
 
+      github.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Enable the GitHub forge integration";
+      };
+
+      github.appId = lib.mkOption {
+        type = lib.types.nullOr lib.types.int;
+        default = null;
+        description = "GitHub App ID. Required when github.enable is true.";
+        example = 1234567;
+      };
+
+      github.userAllowlist = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+        default = null;
+        description = "If non-null, only repositories owned by these users/organizations are built";
+        example = [ "rpqt" ];
+      };
+
+      github.repoAllowlist = lib.mkOption {
+        type = lib.types.nullOr (lib.types.listOf lib.types.str);
+        default = null;
+        description = "Only these owner/repo pairs are built";
+        example = [
+          "rpqt/flocon"
+        ];
+      };
+
+      github.topic = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
+        default = null;
+        description = "One-shot import: repositories with this topic are enabled on first startup with an empty database";
+        example = "build-with-nixbot";
+      };
+
       evalWorkerCount = lib.mkOption {
         type = lib.types.nullOr lib.types.int;
         description = "Number of concurrent evaluation workers";
@@ -172,11 +208,55 @@
                 userAllowlist = [ "rpqt" ];
                 topic = "build-with-nixbot";
               };
+
+              github = lib.mkIf settings.github.enable {
+                enable = true;
+                inherit (settings.github)
+                  appId
+                  userAllowlist
+                  repoAllowlist
+                  topic
+                  ;
+                appSecretKeyFile = config.clan.core.vars.generators.nixbot-github.files.app-private-key.path;
+                webhookSecretFile = config.clan.core.vars.generators.nixbot-github.files.webhook-secret.path;
+                oauthId = config.clan.core.vars.generators.nixbot-github.files.oauth-id.value;
+                oauthSecretFile = config.clan.core.vars.generators.nixbot-github.files.oauth-secret.path;
+              };
             }
             // {
               evalWorkerCount = lib.mkIf (settings.evalWorkerCount != null) settings.evalWorkerCount;
               evalMaxMemorySize = lib.mkIf (settings.evalMaxMemorySize != null) settings.evalMaxMemorySize;
               buildConcurrency = lib.mkIf (settings.buildConcurrency != null) settings.buildConcurrency;
+            };
+
+            assertions = [
+              {
+                assertion = settings.github.enable -> settings.github.appId != null;
+                message = "nixbot: settings.github.appId must be set when github.enable is true";
+              }
+            ];
+
+            clan.core.vars.generators.nixbot-github = lib.mkIf settings.github.enable {
+              prompts.app-private-key = {
+                description = "GitHub App private key (PEM)";
+                type = "multiline";
+                persist = true;
+              };
+              files.webhook-secret = { };
+              runtimeInputs = [ pkgs.openssl ];
+              script = ''
+                openssl rand -hex 32 > "$out"/webhook-secret
+              '';
+              prompts.oauth-id = {
+                description = "GitHub OAuth client ID";
+                persist = true;
+              };
+              files.oauth-id.secret = false;
+              prompts.oauth-secret = {
+                description = "GitHub OAuth client secret";
+                type = "hidden";
+                persist = true;
+              };
             };
 
             systemd.sockets.nixbot.socketConfig.ListenStream =
