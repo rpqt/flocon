@@ -35,6 +35,7 @@
       host = "renoir.val";
     };
     roles.worker.machines = {
+      verso.settings.max-jobs = 8;
     };
   };
 
