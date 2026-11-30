@@ -51,6 +51,9 @@
               inherit listenAddress;
               externalBuilders = {
                 enable = true;
+                # TEMP: tribuchet's external-builders-decline-fallback.patch targets
+                # Nix 2.35 and fails to compile against 2.36.
+                nixPackage = pkgs.nixVersions.nix_2_35;
                 systems = [
                   "x86_64-linux"
                   "aarch64-linux"
