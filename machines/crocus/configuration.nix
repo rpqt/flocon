@@ -49,10 +49,6 @@
 
   clan.core.settings.state-version.enable = true;
 
-  services.avahi.allowInterfaces = [
-    "zts7mq7onf"
-  ];
-
   boot.loader.grub = {
     efiSupport = true;
     efiInstallAsRemovable = true;
