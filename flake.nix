@@ -128,6 +128,10 @@
 
     nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
+    outl.url = "github:outlmd/outl";
+    outl.inputs.home-manager.follows = "home-manager";
+    outl.inputs.nixpkgs.follows = "nixpkgs";
+
     pkgs-by-name-for-flake-parts.url = "github:drupol/pkgs-by-name-for-flake-parts";
 
     repkgs.url = "github:Mic92/repkgs";
