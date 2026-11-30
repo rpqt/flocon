@@ -114,6 +114,10 @@
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
     nixbot.inputs.treefmt-nix.follows = "treefmt-nix";
 
+    nix-grpc-store.url = "github:Mic92/nix-grpc-store";
+    nix-grpc-store.inputs.nixpkgs.follows = "nixpkgs";
+    nix-grpc-store.inputs.niks3.inputs.treefmt-nix.follows = "treefmt-nix";
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixos-generators.inputs.nixpkgs.follows = "nixpkgs";
     nixos-generators.url = "github:nix-community/nixos-generators";
